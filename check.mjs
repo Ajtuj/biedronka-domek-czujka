@@ -118,7 +118,7 @@ async function addToCart(session, quantity) {
   return qty;
 }
 
-async function notify(title, message, { urgent = true, click = `${BASE}/cart` } = {}) {
+async function notify(title, message, { urgent = true, click = PRODUCT_URL } = {}) {
   log(`POWIADOMIENIE: ${title} – ${message}`);
   if (!NTFY_TOPIC) return;
   try {
@@ -167,7 +167,7 @@ async function checkOnce() {
       throw new Error('sklep odrzucił CART_COOKIE (wygasło albo jest błędne) – koszyk nie trafi do Twojej przeglądarki');
     }
     if (inCart < QTY) throw new Error(`w koszyku jest ${inCart} zamiast ${QTY} szt.`);
-    await notify('Domek jest w koszyku!', `${inCart} szt. w koszyku (dostępne: ${ats}). Otwórz koszyk i zapłać, zanim zniknie.`);
+    await notify('Domek jest w koszyku!', `${inCart} szt. czeka w koszyku w Chrome na komputerze (dostępne: ${ats}). Zapłać, zanim zniknie. Z telefonu: kliknij i dodaj ręcznie.`);
     return 'done';
   } catch (e) {
     await notify('Domek dostępny, ale NIE dodany do koszyka', `Dostępne sztuki: ${ats}. Dodaj ręcznie. Powód: ${e.message}`, {
@@ -213,7 +213,7 @@ async function retryQuietly() {
   let inCart = await readCart(session);
   if (inCart < QTY) inCart = await addToCart(session, QTY - inCart);
   if (inCart < QTY || session.cookieRejected) return 'none';
-  await notify('Domek jest w koszyku!', `${inCart} szt. w koszyku (dostępne: ${ats}). Otwórz koszyk i zapłać, zanim zniknie.`);
+  await notify('Domek jest w koszyku!', `${inCart} szt. czeka w koszyku w Chrome na komputerze (dostępne: ${ats}). Zapłać, zanim zniknie. Z telefonu: kliknij i dodaj ręcznie.`);
   return 'done';
 }
 
