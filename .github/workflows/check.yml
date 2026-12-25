@@ -42,3 +42,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+
+      # Harmonogram GitHuba bywa opóźniony, więc każde uruchomienie samo startuje następne.
+      # Cron zostaje jako zabezpieczenie, gdyby łańcuch się przerwał.
+      - name: Uruchom kolejne sprawdzanie
+        if: ${{ !cancelled() && steps.check.outputs.done != 'true' }}
+        run: gh workflow run check.yml --ref "${{ github.ref_name }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
