@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
+    inputs:
+      product_id:
+        description: 'Test na innym produkcie (ID z adresu strony); puste = domek'
+        required: false
 
 # Jedno uruchomienie naraz: każde sprawdza co minutę przez ~4,5 min, kolejne startuje po nim.
 concurrency:
@@ -27,6 +31,7 @@ jobs:
         env:
           CART_COOKIE: ${{ secrets.CART_COOKIE }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          PRODUCT_ID: ${{ inputs.product_id }}
           LOOP_SECONDS: '270'
           INTERVAL_SECONDS: '60'
 
